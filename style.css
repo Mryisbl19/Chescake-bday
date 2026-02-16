@@ -1,0 +1,189 @@
+@import url('https://fonts.googleapis.com/css2?family=Special+Elite&family=Dancing+Script:wght@500&display=swap');
+
+/* 📜 Background */
+body {
+    margin: 0;
+    background:
+        url("https://www.transparenttextures.com/patterns/aged-paper.png"),
+        #e9e1f5;
+    font-family: 'Dancing Script', cursive;
+    overflow-x: hidden;
+}
+
+/* 💡 Fairy Lights */
+.fairy-lights {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    padding: 10px 0;
+    z-index: 999;
+}
+
+.fairy-lights span {
+    width: 18px;
+    height: 18px;
+    background: #d8b4ff;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #d8b4ff,
+        0 0 20px #c084fc,
+        0 0 30px #a855f7;
+    animation: glow 1.5s infinite alternate;
+}
+
+@keyframes glow {
+    from {
+        opacity: .4;
+        transform: scale(1);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.3);
+    }
+}
+
+/* 💌 Envelope */
+.envelope-container {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.envelope {
+    width: 230px;
+    height: 150px;
+    background: #c8a2ff;
+    border-radius: 12px;
+    cursor: pointer;
+    position: relative;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, .25);
+}
+
+.flap {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #b48cff;
+    clip-path: polygon(0 0, 50% 55%, 100% 0);
+}
+
+.letter {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 18px;
+}
+
+/* 📖 Scrapbook */
+.scrapbook {
+    display: none;
+    padding: 60px 20px;
+    animation: openBook 1.5s ease forwards;
+}
+
+@keyframes openBook {
+    from {
+        transform: rotateY(-90deg);
+        opacity: 0;
+    }
+
+    to {
+        transform: rotateY(0);
+        opacity: 1;
+    }
+}
+
+/* Title */
+.title {
+    text-align: center;
+    font-size: 42px;
+    color: #8f6cd4;
+    margin-bottom: 40px;
+}
+
+/* 💌 PRETTIER POLAROID LETTER */
+.polaroid {
+    background: white;
+    max-width: 750px;
+    /* BIGGER */
+    margin: auto;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow:
+        0 15px 35px rgba(0, 0, 0, .25),
+        inset 0 0 40px rgba(0, 0, 0, .05);
+
+    transform: rotate(-1deg);
+    position: relative;
+
+    max-height: 70vh;
+    /* Scroll long text */
+    overflow-y: auto;
+}
+
+/* Tape effect */
+.polaroid::before {
+    content: "";
+    width: 120px;
+    height: 25px;
+    background: #d8b4ff;
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-3deg);
+    border-radius: 5px;
+    opacity: .8;
+}
+
+/* ✍️ Message */
+.message {
+    font-size: 19px;
+    line-height: 2;
+    color: #5c3fa3;
+    white-space: pre-line;
+}
+
+/* Typewriter Font */
+.typewriter-font {
+    font-family: 'Special Elite', cursive;
+    letter-spacing: 1px;
+}
+
+/* 💜 Hearts */
+.heart {
+    position: fixed;
+    top: -10px;
+    font-size: 20px;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh);
+        opacity: 0;
+    }
+}
+
+/* 📱 Mobile */
+@media (max-width: 768px) {
+
+    .title {
+        font-size: 28px;
+    }
+
+    .polaroid {
+        max-width: 90%;
+        padding: 25px;
+    }
+
+    .message {
+        font-size: 16px;
+    }
+}
